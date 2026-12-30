@@ -43,7 +43,9 @@ services:
     volumes:
       - workspaces:/workspaces
     networks:
-      - internal
+      internal:
+        aliases:
+          - php-playground-app   # unique name: short names like "app" clash with other stacks
     read_only: true
     tmpfs:
       - /tmp
@@ -65,7 +67,9 @@ services:
     volumes:
       - workspaces:/workspaces
     networks:
-      - internal          # internal-only: student code has NO internet access
+      internal:           # internal-only: student code has NO internet access
+        aliases:
+          - php-playground-php
     read_only: true
     tmpfs:
       - /tmp
