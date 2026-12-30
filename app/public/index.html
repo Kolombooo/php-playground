@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PHP Playground</title><link rel="stylesheet" href="/static/style.css">
+</head><body>
+<div class="picker">
+  <h1>PHP Playground</h1>
+  <p>Pick your number. It's your own private workspace and database &mdash; remember it, and don't pick one someone else is using.</p>
+  <div id="resume">Last time you used <b id="last"></b> &mdash; <a id="resumeLink" href="#">continue there</a></div>
+  <div class="grid" id="grid"></div>
+  <div class="hint"><span style="color:var(--ok)">&#9679;</span> = someone used this number recently</div>
+</div>
+<script>
+const grid = document.getElementById('grid');
+const last = localStorage.getItem('slot');
+if (last) { resume.style.display = 'block'; document.getElementById('last').textContent = '#' + last; resumeLink.href = '/ide/' + last; }
+for (let i = 1; i <= 50; i++) {
+  const a = document.createElement('a');
+  a.href = '/ide/' + i; a.textContent = i; a.id = 's' + i;
+  a.onclick = () => localStorage.setItem('slot', i);
+  grid.appendChild(a);
+}
+fetch('/api/slots').then(r => r.json()).then(list => {
+  list.forEach((t, i) => { if (t && Date.now() - t < 30 * 60 * 1000) document.getElementById('s' + (i + 1)).classList.add('busy'); });
+}).catch(() => {});
+</script></body></html>

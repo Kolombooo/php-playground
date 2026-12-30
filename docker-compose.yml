@@ -1,0 +1,106 @@
+# PHP Playground — deploy in Portainer via  Stacks > Add stack > Repository
+# Required environment variables: MYSQL_ROOT_PASSWORD, SLOT_SECRET (see .env.example)
+# Requires the external Docker network "proxy_network" to exist already.
+name: php-playground
+
+services:
+  nginx:
+    build:
+      context: .
+      dockerfile: nginx/Dockerfile
+    image: php-playground-nginx:latest
+    restart: unless-stopped
+    ports:
+      - "5040:5040"
+    depends_on:
+      - app
+      - php
+    volumes:
+      - workspaces:/workspaces:ro
+    networks:
+      - proxy_network
+      - internal
+    security_opt:
+      - no-new-privileges:true
+
+  app:
+    build:
+      context: .
+      dockerfile: app/Dockerfile
+    image: php-playground-app:latest
+    restart: unless-stopped
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD}
+      SLOT_SECRET: ${SLOT_SECRET:?Set SLOT_SECRET}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    volumes:
+      - workspaces:/workspaces
+    networks:
+      - internal
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  php:
+    build:
+      context: .
+      dockerfile: php/Dockerfile
+    image: php-playground-php:latest
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    volumes:
+      - workspaces:/workspaces
+    networks:
+      - internal          # internal-only: student code has NO internet access
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    cap_add:
+      - SETUID            # php-fpm master drops workers to www-data
+      - SETGID
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
+    mem_limit: 1g
+    cpus: 2
+
+  mysql:
+    build:
+      context: .
+      dockerfile: mysql/Dockerfile
+    image: php-playground-mysql:latest
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD}
+      SLOT_SECRET: ${SLOT_SECRET:?Set SLOT_SECRET}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_ROOT_PASSWORD mysqladmin ping -h 127.0.0.1 -uroot --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 120s   # first start creates 50 databases
+
+volumes:
+  workspaces:
+  mysql_data:
+
+networks:
+  proxy_network:
+    external: true
+  internal:
+    internal: true

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PHP Playground</title><link rel="stylesheet" href="/static/style.css">
+</head><body>
+<div id="app">
+  <header>
+    <span class="title">PHP Playground</span><span class="badge" id="slotBadge"></span>
+    <span class="sp"></span>
+    <button class="primary" id="runBtn" title="Save and preview (Ctrl+Enter)">&#9654; Run</button>
+    <div class="menu" id="menu">
+      <button id="menuBtn">&#8942; Menu</button>
+      <div>
+        <button data-act="home">Switch number</button>
+        <button data-act="resetFiles" class="danger">Reset my files</button>
+        <button data-act="resetDb" class="danger">Reset my database</button>
+      </div>
+    </div>
+  </header>
+  <div id="main">
+    <aside><div class="head"><span>Files</span><button id="newBtn" title="New file">+</button></div><div id="files"></div></aside>
+    <section>
+      <div id="tabs"></div>
+      <div id="panes"><div id="editor"></div><div class="empty" id="empty">Open a file to start</div></div>
+    </section>
+  </div>
+  <footer id="status">Loading&hellip;</footer>
+</div>
+<dialog id="dlg"><h3 id="dlgTitle"></h3><div id="dlgBody"></div><div class="row"><button id="dlgCancel">Cancel</button><button class="primary" id="dlgOk">OK</button></div></dialog>
+<script src="/vendor/monaco/vs/loader.js"></script>
+<script src="/static/completions.js"></script>
+<script src="/static/ide.js"></script>
+</body></html>
