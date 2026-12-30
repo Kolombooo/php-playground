@@ -51,7 +51,7 @@ student code has **no internet access**.
 - Dangerous functions disabled (`exec`, `system`, `proc_open`, `fsockopen`, `curl_exec`, …),
   `allow_url_fopen` off, uploads off, 5 s execution limit, 64 MB memory.
 - php container: read-only root fs, all capabilities dropped (except SETUID/SETGID), 1 GB RAM,
-  2 CPUs, 256 PIDs. nginx rate-limits requests per IP.
+  1 CPU by default (`PHP_CPUS`), 256 PIDs. nginx rate-limits requests per IP.
 - Each slot's MySQL user can only access its own database (max 5 connections).
 - The file API restricts names to a safe pattern and extension allow-list, refuses symlinks,
   caps file size (256 KB) and count (100).
