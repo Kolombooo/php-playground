@@ -19,8 +19,10 @@ services:
     volumes:
       - workspaces:/workspaces:ro
     networks:
-      - proxy_network
-      - internal
+      proxy_network:
+        aliases:
+          - php-playground    # hostname for your reverse proxy: http://php-playground:5040
+      internal:
     security_opt:
       - no-new-privileges:true
 
