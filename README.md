@@ -9,7 +9,7 @@ Each environment starts with:
 | File | Purpose |
 |---|---|
 | `database.php` | provides `database()`, a `mysqli` connection to the student's own DB |
-| `index.php` | empty |
+| `index.php` | HTML5 boilerplate starter page |
 
 Sample tables in every database: `customers`, `products`, `orders` (see `db/sample.sql`).
 

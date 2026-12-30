@@ -69,7 +69,7 @@ async function writeStarterFiles(n) {
   const tpl = await fs.readFile(path.join(__dirname, 'template', 'database.php.tpl'), 'utf8');
   const db = tpl.replaceAll('__SLOT__', String(n)).replaceAll('__PASSWORD__', dbPassword(n));
   await fs.writeFile(path.join(slotDir(n), 'database.php'), db);
-  await fs.writeFile(path.join(slotDir(n), 'index.php'), '');
+  await fs.copyFile(path.join(__dirname, 'template', 'index.php.tpl'), path.join(slotDir(n), 'index.php'));
 }
 
 async function listFiles(n) {
