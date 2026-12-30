@@ -9,6 +9,7 @@ services:
       context: .
       dockerfile: nginx/Dockerfile
     image: php-playground-nginx:latest
+    pull_policy: build
     restart: unless-stopped
     ports:
       - "5040:5040"
@@ -28,6 +29,7 @@ services:
       context: .
       dockerfile: app/Dockerfile
     image: php-playground-app:latest
+    pull_policy: build
     restart: unless-stopped
     environment:
       MYSQL_HOST: mysql
@@ -53,6 +55,7 @@ services:
       context: .
       dockerfile: php/Dockerfile
     image: php-playground-php:latest
+    pull_policy: build
     restart: unless-stopped
     depends_on:
       mysql:
@@ -80,6 +83,7 @@ services:
       context: .
       dockerfile: mysql/Dockerfile
     image: php-playground-mysql:latest
+    pull_policy: build
     restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD}
