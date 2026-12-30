@@ -27,7 +27,7 @@ Prerequisite: the external Docker network `proxy_network` must already exist
    (about a minute).
 
 The site is served on **port 5040** and nginx is attached to `proxy_network` (reachable there
-as `php-playground:5040`). Use *Repository* deployment, not the web editor: the stack builds images from this repo.
+as `php-playground-web:5040`). Use *Repository* deployment, not the web editor: the stack builds images from this repo.
 
 Local run: `cp .env.example .env`, edit, then `docker compose up -d --build` → http://localhost:5040
 

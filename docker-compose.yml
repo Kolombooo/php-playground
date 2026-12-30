@@ -21,7 +21,7 @@ services:
     networks:
       proxy_network:
         aliases:
-          - php-playground    # hostname for your reverse proxy: http://php-playground:5040
+          - php-playground-web   # hostname for your reverse proxy: http://php-playground-web:5040
       internal:
     security_opt:
       - no-new-privileges:true
